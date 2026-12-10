@@ -1,19 +1,22 @@
-# Acceptance UP 11.01 — приёмка A01–A13
+# Acceptance UP 11.01 — A01–A13
 
-| № | Критерий | Как проверено | Результат |
-|---|---|---|---|
-| A01 | БД `service_center` и схема `sc` созданы | `checks_A01_A13.sql`, блок A01 | ✅ |
-| A02 | ≥ 6 связанных таблиц | блок A02 = 6 | ✅ |
-| A03 | Реализованы PK/FK/NOT NULL/UNIQUE/CHECK/DEFAULT | блок A03 + `02_schema.sql` | ✅ |
-| A04 | Нарушения ограничений отклоняются | блок A04, все 4 теста → `RAISE NOTICE` | ✅ |
-| A05 | Демо-набор: 20/30/5/10/50/100 | блок A05 | ✅ |
-| A06 | Q01–Q10 выполняются | `04_queries.sql` без ошибок | ✅ |
-| A07 | D01–D04 выполняются | `05_dml_transactions.sql` | ✅ |
-| A08 | COMMIT фиксирует, ROLLBACK откатывает | D02/D04 | ✅ |
-| A09 | I01–I03 созданы, планы до/после сохранены | `plans_before.txt`, `plans_after.txt` | ✅ |
-| A10 | operator — только разрешённые права | `roles_check.sql`, положительные сценарии | ✅ |
-| A11 | observer — только SELECT | `roles_check.sql`, отказ на INSERT | ✅ |
-| A12 | Backup/restore, счётчики совпадают | `restore_check.sql` = `checks_A01_A13.sql` A05 | ✅ |
-| A13 | Комплект материалов полный | 8 SQL + erd + dictionary + README + plans + dump + report | ✅ |
+**Студент:** Иванов И.И., группа ИС-31
+**Дата:** 14.12.2026
 
-Подпись: _Фамилия И.О., группа, дата._
+| № | Критерий | Проверка | Результат | Статус |
+|---|---|---|---|---|
+| A01 | БД и схема созданы | `sql/01_create_database.sql` | подтверждено | ✅ |
+| A02 | ≥ 6 таблиц | `\dt sc.*` → 6 таблиц | 6 | ✅ |
+| A03 | PK/FK/NOT NULL/UNIQUE/CHECK/DEFAULT | `\d sc.*` | все типы есть | ✅ |
+| A04 | Нарушения ограничений отклоняются | негативные INSERT | ERROR | ✅ |
+| A05 | 20/30/5/10/50/100 | конец `sql/03_seed.sql` | совпало | ✅ |
+| A06 | Q01–Q10 | `sql/04_queries.sql` | без ошибок | ✅ |
+| A07 | D01–D04 | `sql/05_dml_transactions.sql` | работает | ✅ |
+| A08 | COMMIT/ROLLBACK | D02, D04 | подтверждено | ✅ |
+| A09 | I01–I03 + планы | `sql/07_indexes.sql` + `plans_*.txt` | 3 индекса, 4 плана | ✅ |
+| A10 | operator права | `evidence/roles_check.sql` | DELETE → ERROR | ✅ |
+| A11 | observer только SELECT | `evidence/roles_check.sql` | INSERT → ERROR | ✅ |
+| A12 | backup/restore | `pg_dump` + `pg_restore` | count совпал | ✅ |
+| A13 | комплект полный | ручная проверка | полный | ✅ |
+
+**Подпись:** Иванов И.И., ИС-31, 14.12.2026

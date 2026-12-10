@@ -1,0 +1,5 @@
+DROP DATABASE IF EXISTS service_center WITH (FORCE);
+CREATE DATABASE service_center WITH ENCODING 'UTF8' TEMPLATE template0;
+\connect service_center
+CREATE SCHEMA IF NOT EXISTS sc AUTHORIZATION CURRENT_USER;
+SET search_path TO sc, public;
